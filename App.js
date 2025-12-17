@@ -1,20 +1,47 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { Ionicons } from "@expo/vector-icons";
 
-export default function App() {
+import CategoryScreen from "./screens/CategoryScreen";
+import GameDetailScreen from "./screens/GameDetailScreen";
+
+const Stack = createNativeStackNavigator();
+
+function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: "#31373fff",
+          },
+          headerTintColor: "#fff",
+          headerTitleStyle: {
+            fontWeight: "bold",
+            color: "#fff",
+          },
+        }}
+      >
+        <Stack.Screen
+          name="Categories"
+          component={CategoryScreen}
+          options={{
+            title: "GAME CATEGORIES",
+            headerShown: true,
+          }}
+        />
+        <Stack.Screen
+          name="GameDetail"
+          component={GameDetailScreen}
+          options={({ route }) => ({
+            title: route.params.game.title,
+            headerBackTitle: "Back",
+          })}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
